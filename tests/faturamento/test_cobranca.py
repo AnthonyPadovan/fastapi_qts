@@ -1,3 +1,5 @@
+import time
+
 import pytest
 
 from app.faturamento.cobranca import processar_cobranca
@@ -75,3 +77,15 @@ def test_valores_de_fronteira_do_atraso(
 
 def test_arredondamento_para_duas_casas_decimais():
     assert processar_cobranca(99.99, "AVANCADO", 1) == 96.44
+
+
+def test_tempo_maximo_de_execucao():
+    inicio = time.perf_counter()
+
+    processar_cobranca(100, "ESSENCIAL", 10)
+
+    fim = time.perf_counter()
+
+    tempo_total = fim - inicio
+
+    assert tempo_total < 0.06
